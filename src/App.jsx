@@ -5,11 +5,24 @@ import Class9 from './pages/Class9'
 import CbsePage from './pages/CbsePage'
 import CbseClass9Material from './pages/CbseClass9Material'
 
-function isClass9Route() {
-  if (typeof window === 'undefined') return false
-  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '')
-  const hash = window.location.hash.toLowerCase()
-  return path === '/class-9' || path === '/class9' || hash === '#class-9'
+const BOOKS_SOLUTION_ROUTES = {
+  'class-9': 'Class 9',
+  'class-10': 'Class 10',
+  'class-11': 'Class 11',
+  'class-12': 'Class 12',
+  'entrance-exams': 'Entrance Exams',
+  'k-8-solutions': 'K-8 Solutions',
+  'k-8-e-learning': 'K-8 E-Learning',
+}
+
+function getBooksSolutionRouteSlug() {
+  if (typeof window === 'undefined') return null
+  const path = window.location.pathname.toLowerCase().replace(/^\/+|\/+$/g, '')
+  const hash = window.location.hash.toLowerCase().replace(/^#/, '')
+  if (path === 'class9' || hash === 'class-9') return 'class-9'
+  if (BOOKS_SOLUTION_ROUTES[path]) return path
+  if (BOOKS_SOLUTION_ROUTES[hash]) return hash
+  return null
 }
 
 function isCbseClass9Route() {
@@ -33,13 +46,15 @@ function isCbseRoute() {
 
 function getInitialRoute() {
   if (isCbseClass9Route()) return 'cbse-class-9'
-  if (isClass9Route()) return 'class-9'
+  const booksSlug = getBooksSolutionRouteSlug()
+  if (booksSlug) return booksSlug
   if (isCbseRoute()) return 'cbse'
   return 'home'
 }
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(getInitialRoute)
+  const [booksSelection, setBooksSelection] = useState(null)
 
   // Listen to browser navigation (back/forward) and route changes
   useEffect(() => {
@@ -47,22 +62,26 @@ export default function App() {
       if (isCbseClass9Route()) {
         setCurrentPage('cbse-class-9')
         window.scrollTo({ top: 0, behavior: 'smooth' })
-      } else if (isClass9Route()) {
-        setCurrentPage('class-9')
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-      } else if (isCbseRoute()) {
-        setCurrentPage('cbse')
-        window.scrollTo({ top: 0, behavior: 'smooth' })
       } else {
-        setCurrentPage('home')
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        const booksSlug = getBooksSolutionRouteSlug()
+        if (booksSlug) {
+          setCurrentPage(booksSlug)
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        } else if (isCbseRoute()) {
+          setCurrentPage('cbse')
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        } else {
+          setCurrentPage('home')
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
       }
     }
 
     // Clean migrate legacy hashes
     if (typeof window !== 'undefined') {
-      if (window.location.hash.toLowerCase() === '#class-9') {
-        window.history.replaceState({}, '', '/class-9')
+      const legacyHash = window.location.hash.toLowerCase().replace(/^#/, '')
+      if (BOOKS_SOLUTION_ROUTES[legacyHash]) {
+        window.history.replaceState({}, '', `/${legacyHash}`)
       } else if (window.location.hash.toLowerCase() === '#cbse-class-9') {
         window.history.replaceState({}, '', '/cbse/class-9')
       } else if (window.location.hash.toLowerCase() === '#cbse') {
@@ -95,6 +114,14 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const handleNavigateBooksSolution = (selection) => {
+    const slug = selection?.classSlug || 'class-9'
+    setBooksSelection(selection || null)
+    navigateTo(slug)
+  }
+
+  const activeBooksLabel = BOOKS_SOLUTION_ROUTES[currentPage]
+
   return (
     <div className="min-h-screen bg-[#fafafc] text-slate-800 flex flex-col justify-between selection:bg-red-500 selection:text-white relative overflow-x-clip font-sans">
 
@@ -105,7 +132,7 @@ export default function App() {
       {/* Sticky Header Navbar */}
       <Navbar
         onNavigateHome={() => navigateTo('home')}
-        onNavigateClass9={() => navigateTo('class-9')}
+        onNavigateBooksSolution={handleNavigateBooksSolution}
         onNavigateCbse={() => navigateTo('cbse')}
         currentPage={currentPage}
       />
@@ -116,8 +143,13 @@ export default function App() {
           onNavigateHome={() => navigateTo('home')}
           onNavigateCbse={() => navigateTo('cbse')}
         />
-      ) : currentPage === 'class-9' ? (
-        <Class9 onNavigateHome={() => navigateTo('home')} />
+      ) : activeBooksLabel ? (
+        <Class9
+          key={`${currentPage}-${booksSelection?.category || 'all'}-${booksSelection?.subject || 'all'}`}
+          classLabel={activeBooksLabel}
+          onNavigateHome={() => navigateTo('home')}
+          initialSelection={booksSelection}
+        />
       ) : currentPage === 'cbse' ? (
         <CbsePage
           onNavigateHome={() => navigateTo('home')}

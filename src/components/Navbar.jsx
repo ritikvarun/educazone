@@ -1,15 +1,43 @@
 import { useState, useRef, useEffect } from 'react'
-import { Search, ShoppingCart, User, X, ChevronDown, Menu } from 'lucide-react'
+import { Search, ShoppingCart, User, X, ChevronDown, ChevronRight, Menu } from 'lucide-react'
 import logoBadge from '../assets/educazone-badge.png'
 
+const booksSolutionCategories = [
+  { name: 'Question Bank', slug: 'question-bank' },
+  { name: 'Sample Question Paper', slug: 'sample-question-paper' },
+  { name: 'Previous Year Question', slug: 'previous-year-question' },
+]
+
+const booksSolutionSubjects = [
+  { name: 'Math', slug: 'math' },
+  { name: 'Science', slug: 'science' },
+  { name: 'Social', slug: 'social' },
+  {
+    name: 'English',
+    slug: 'english',
+    subOptions: [
+      { name: 'English R1', slug: 'r1' },
+      { name: 'English R2', slug: 'r2' },
+    ],
+  },
+  {
+    name: 'Hindi',
+    slug: 'hindi',
+    subOptions: [
+      { name: 'Hindi A', slug: 'hindi-a' },
+      { name: 'Hindi B', slug: 'hindi-b' },
+    ],
+  },
+]
+
 const booksSolutionOptions = [
-  { name: 'Class 9', href: '/class-9' },
-  { name: 'Class 10', href: '#class-10' },
-  { name: 'Class 11', href: '#class-11' },
-  { name: 'Class 12', href: '#class-12' },
-  { name: 'Entrance Exams', href: '#entrance-exams' },
-  { name: 'K-8 Solutions', href: '#k-8-solutions' },
-  { name: 'K-8 E-Learning', href: '#k-8-e-learning' },
+  { name: 'Class 9', slug: 'class-9', href: '/class-9' },
+  { name: 'Class 10', slug: 'class-10', href: '/class-10' },
+  { name: 'Class 11', slug: 'class-11', href: '/class-11' },
+  { name: 'Class 12', slug: 'class-12', href: '/class-12' },
+  { name: 'Entrance Exams', slug: 'entrance-exams', href: '/entrance-exams' },
+  { name: 'K-8 Solutions', slug: 'k-8-solutions', href: '/k-8-solutions' },
+  { name: 'K-8 E-Learning', slug: 'k-8-e-learning', href: '/k-8-e-learning' },
 ]
 
 const freeMaterialOptions = [
@@ -32,32 +60,120 @@ const subNavItems = [
 export default function Navbar({
   cartCount = 0,
   onNavigateHome,
-  onNavigateClass9,
+  onNavigateBooksSolution,
   onNavigateCbse,
   currentPage = 'home'
 }) {
+  const isBooksPageActive = booksSolutionOptions.some((opt) => opt.slug === currentPage)
   const [searchQuery, setSearchQuery] = useState('')
   const [isBooksSolutionOpen, setIsBooksSolutionOpen] = useState(false)
+  const [activeBooksClass, setActiveBooksClass] = useState(null)
+  const [activeBooksCategory, setActiveBooksCategory] = useState(null)
+  const [activeBooksSubject, setActiveBooksSubject] = useState(null)
   const [isFreeMaterialOpen, setIsFreeMaterialOpen] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isMobileBooksOpen, setIsMobileBooksOpen] = useState(false)
+  const [mobileBooksClass, setMobileBooksClass] = useState(null)
+  const [mobileBooksCategory, setMobileBooksCategory] = useState(null)
+  const [mobileBooksSubject, setMobileBooksSubject] = useState(null)
   const [isMobileFreeMaterialOpen, setIsMobileFreeMaterialOpen] = useState(false)
   const booksDropdownRef = useRef(null)
   const freeMaterialDropdownRef = useRef(null)
 
-  // Close dropdowns on click outside
+  const closeBooksSolutionMenu = () => {
+    setIsBooksSolutionOpen(false)
+    setActiveBooksClass(null)
+    setActiveBooksCategory(null)
+    setActiveBooksSubject(null)
+  }
+
+  const handleDirectClassSelect = (e, classOpt, isMobile = false) => {
+    if (isMobile) {
+      setIsMobileMenuOpen(false)
+      setIsMobileBooksOpen(false)
+      setMobileBooksClass(null)
+      setMobileBooksCategory(null)
+      setMobileBooksSubject(null)
+    } else {
+      closeBooksSolutionMenu()
+    }
+
+    if (onNavigateBooksSolution) {
+      e.preventDefault()
+      onNavigateBooksSolution({
+        classSlug: classOpt.slug,
+        className: classOpt.name,
+        category: '',
+        subject: '',
+      })
+    }
+  }
+
+  const handleCategoryDirectSelect = (e, classOpt, categoryOpt, isMobile = false) => {
+    if (isMobile) {
+      setIsMobileMenuOpen(false)
+      setIsMobileBooksOpen(false)
+      setMobileBooksClass(null)
+      setMobileBooksCategory(null)
+      setMobileBooksSubject(null)
+    } else {
+      closeBooksSolutionMenu()
+    }
+
+    if (onNavigateBooksSolution) {
+      e.preventDefault()
+      onNavigateBooksSolution({
+        classSlug: classOpt.slug,
+        className: classOpt.name,
+        category: categoryOpt.name,
+        subject: '',
+      })
+    }
+  }
+
+  const handleSubjectSelect = (e, classOpt, categoryOpt, subjectOpt, isMobile = false) => {
+    if (isMobile) {
+      setIsMobileMenuOpen(false)
+      setIsMobileBooksOpen(false)
+      setMobileBooksClass(null)
+      setMobileBooksCategory(null)
+      setMobileBooksSubject(null)
+    } else {
+      closeBooksSolutionMenu()
+    }
+
+    if (onNavigateBooksSolution) {
+      e.preventDefault()
+      onNavigateBooksSolution({
+        classSlug: classOpt.slug,
+        className: classOpt.name,
+        category: categoryOpt.name,
+        subject: subjectOpt.name,
+      })
+    }
+  }
+
+  // Close dropdowns on click outside or Escape
   useEffect(() => {
     function handleClickOutside(event) {
       if (booksDropdownRef.current && !booksDropdownRef.current.contains(event.target)) {
-        setIsBooksSolutionOpen(false)
+        closeBooksSolutionMenu()
       }
       if (freeMaterialDropdownRef.current && !freeMaterialDropdownRef.current.contains(event.target)) {
         setIsFreeMaterialOpen(false)
       }
     }
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        closeBooksSolutionMenu()
+        setIsFreeMaterialOpen(false)
+      }
+    }
     document.addEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleKeyDown)
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKeyDown)
     }
   }, [])
 
@@ -266,11 +382,15 @@ export default function Navbar({
                       <button
                         type="button"
                         onClick={() => {
-                          setIsBooksSolutionOpen((prev) => !prev)
-                          setIsFreeMaterialOpen(false)
+                          if (isBooksSolutionOpen) {
+                            closeBooksSolutionMenu()
+                          } else {
+                            setIsBooksSolutionOpen(true)
+                            setIsFreeMaterialOpen(false)
+                          }
                         }}
                         className={`inline-flex items-center gap-1 py-0.5 cursor-pointer font-medium transition-colors duration-150 ${
-                          isBooksSolutionOpen || currentPage === 'class-9' ? 'text-red-600 font-semibold' : 'hover:text-red-600'
+                          isBooksSolutionOpen || isBooksPageActive ? 'text-red-600 font-semibold' : 'hover:text-red-600'
                         }`}
                         aria-expanded={isBooksSolutionOpen}
                       >
@@ -282,36 +402,175 @@ export default function Navbar({
                         />
                       </button>
 
-                      {/* Dropdown Menu in RBW Theme */}
+                      {/* Multi-Level Cascading Dropdown Menu in RBW Theme */}
                       {isBooksSolutionOpen && (
-                        <div className="absolute left-0 top-full mt-2 w-48 sm:w-52 bg-white rounded-md shadow-2xl border border-slate-200/90 z-50 overflow-hidden text-left animate-in fade-in slide-in-from-top-1 duration-150">
+                        <div className="absolute left-0 top-full mt-2 bg-white rounded-md shadow-2xl border border-slate-200/90 z-50 overflow-hidden text-left animate-in fade-in slide-in-from-top-1 duration-150">
                           {/* Top Red Accent Stripe */}
                           <div className="h-[3px] bg-red-600 w-full" />
 
-                          {/* List Items with Dividers */}
-                          <ul className="divide-y divide-slate-100 py-0.5">
-                            {booksSolutionOptions.map((opt) => (
-                              <li key={opt.name}>
+                          <div className="flex items-stretch">
+                            {/* Level 1: Class / Program List (Hover to preview submenu, Click to open page directly) */}
+                            <ul className="w-40 sm:w-48 shrink-0 divide-y divide-slate-100 py-0.5 bg-white">
+                              {booksSolutionOptions.map((opt) => {
+                                const isSelected = activeBooksClass?.slug === opt.slug
+                                return (
+                                  <li
+                                    key={opt.slug}
+                                    onMouseEnter={() => {
+                                      if (activeBooksClass?.slug !== opt.slug) {
+                                        setActiveBooksClass(opt)
+                                        setActiveBooksCategory(null)
+                                        setActiveBooksSubject(null)
+                                      }
+                                    }}
+                                  >
+                                    <a
+                                      href={opt.href}
+                                      onClick={(e) => handleDirectClassSelect(e, opt, false)}
+                                      className={`w-full flex items-center justify-between px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold tracking-tight transition-all duration-150 cursor-pointer text-left ${
+                                        isSelected
+                                          ? 'text-red-600 bg-red-50/80'
+                                          : opt.slug === 'class-9' && !activeBooksClass
+                                          ? 'text-red-600 bg-red-50/40 hover:bg-red-50 hover:text-red-700'
+                                          : 'text-slate-900 hover:text-red-600 hover:bg-red-50/50'
+                                      }`}
+                                    >
+                                      <span>{opt.name}</span>
+                                      <ChevronRight
+                                        className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
+                                          isSelected ? 'text-red-600 translate-x-0.5' : 'text-slate-400'
+                                        }`}
+                                      />
+                                    </a>
+                                  </li>
+                                )
+                              })}
+                            </ul>
+
+                            {/* Level 2: Question Bank, Sample Question Paper, Previous Year Question */}
+                            {activeBooksClass && (
+                              <div className="w-48 sm:w-56 shrink-0 border-l border-slate-200/80 bg-slate-50/40 flex flex-col">
                                 <a
-                                  href={opt.href}
-                                  onClick={(e) => {
-                                    setIsBooksSolutionOpen(false)
-                                    if (opt.href === '/class-9' && onNavigateClass9) {
-                                      e.preventDefault()
-                                      onNavigateClass9()
-                                    }
-                                  }}
-                                  className={`block px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold tracking-tight transition-all duration-150 ${
-                                    opt.href === '/class-9'
-                                      ? 'text-red-600 bg-red-50/70 hover:bg-red-50 hover:text-red-700'
-                                      : 'text-slate-900 hover:text-red-600 hover:bg-red-50/50'
-                                  }`}
+                                  href={activeBooksClass.href}
+                                  onClick={(e) => handleDirectClassSelect(e, activeBooksClass, false)}
+                                  className="px-4 py-2 bg-slate-50 hover:bg-red-50 border-b border-slate-200/70 text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:text-red-600 flex items-center justify-between transition-colors"
                                 >
-                                  {opt.name}
+                                  <span>{activeBooksClass.name}</span>
+                                  <span className="text-[9px] text-red-600">View All &rarr;</span>
                                 </a>
-                              </li>
-                            ))}
-                          </ul>
+                                <ul className="divide-y divide-slate-100 py-0.5 flex-1">
+                                  {booksSolutionCategories.map((cat) => {
+                                    const isCatSelected = activeBooksCategory?.slug === cat.slug
+                                    return (
+                                      <li
+                                        key={cat.slug}
+                                        onMouseEnter={() => {
+                                          if (activeBooksCategory?.slug !== cat.slug) {
+                                            setActiveBooksCategory(cat)
+                                            setActiveBooksSubject(null)
+                                          }
+                                        }}
+                                      >
+                                        <a
+                                          href={activeBooksClass.href}
+                                          onClick={(e) =>
+                                            handleCategoryDirectSelect(e, activeBooksClass, cat, false)
+                                          }
+                                          className={`w-full flex items-center justify-between gap-2 px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold tracking-tight transition-all duration-150 cursor-pointer text-left whitespace-normal ${
+                                            isCatSelected
+                                              ? 'text-red-600 bg-red-50/90'
+                                              : 'text-slate-800 hover:text-red-600 hover:bg-white'
+                                          }`}
+                                        >
+                                          <span>{cat.name}</span>
+                                          <ChevronRight
+                                            className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
+                                              isCatSelected ? 'text-red-600 translate-x-0.5' : 'text-slate-400'
+                                            }`}
+                                          />
+                                        </a>
+                                      </li>
+                                    )
+                                  })}
+                                </ul>
+                              </div>
+                            )}
+
+                            {/* Level 3: Subjects (Math, Science, Social, English, Hindi) */}
+                            {activeBooksClass && activeBooksCategory && (
+                              <div className="w-36 sm:w-44 shrink-0 border-l border-slate-200/80 bg-white flex flex-col">
+                                <div className="px-4 py-2 bg-red-50/60 border-b border-red-100 text-[10px] font-extrabold uppercase tracking-wider text-red-600 truncate">
+                                  {activeBooksCategory.name}
+                                </div>
+                                <ul className="divide-y divide-slate-100 py-0.5 flex-1">
+                                  {booksSolutionSubjects.map((subj) => {
+                                    const hasSubOptions = Boolean(subj.subOptions?.length)
+                                    const isSubjSelected = activeBooksSubject?.slug === subj.slug
+                                    return (
+                                      <li
+                                        key={subj.slug}
+                                        onMouseEnter={() => {
+                                          if (hasSubOptions) {
+                                            setActiveBooksSubject(subj)
+                                          } else if (activeBooksSubject) {
+                                            setActiveBooksSubject(null)
+                                          }
+                                        }}
+                                      >
+                                        <a
+                                          href={activeBooksClass.href}
+                                          onClick={(e) =>
+                                            handleSubjectSelect(e, activeBooksClass, activeBooksCategory, subj, false)
+                                          }
+                                          className={`flex items-center justify-between px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition-all duration-150 ${
+                                            isSubjSelected
+                                              ? 'text-red-600 bg-red-50/90'
+                                              : 'text-slate-800 hover:text-red-600 hover:bg-red-50/60'
+                                          }`}
+                                        >
+                                          <span>{subj.name}</span>
+                                          {hasSubOptions ? (
+                                            <ChevronRight
+                                              className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
+                                                isSubjSelected ? 'text-red-600 translate-x-0.5' : 'text-slate-400'
+                                              }`}
+                                            />
+                                          ) : (
+                                            <span className="text-red-500/70 text-xs font-extrabold">&rsaquo;</span>
+                                          )}
+                                        </a>
+                                      </li>
+                                    )
+                                  })}
+                                </ul>
+                              </div>
+                            )}
+
+                            {/* Level 4: Subject Variants (English R1/R2, Hindi A/B) */}
+                            {activeBooksClass && activeBooksCategory && activeBooksSubject?.subOptions && (
+                              <div className="w-36 sm:w-44 shrink-0 border-l border-slate-200/80 bg-slate-50/30 flex flex-col">
+                                <div className="px-4 py-2 bg-slate-100/80 border-b border-slate-200/70 text-[10px] font-extrabold uppercase tracking-wider text-slate-600 truncate">
+                                  {activeBooksSubject.name}
+                                </div>
+                                <ul className="divide-y divide-slate-100 py-0.5 flex-1">
+                                  {activeBooksSubject.subOptions.map((subOpt) => (
+                                    <li key={subOpt.slug}>
+                                      <a
+                                        href={activeBooksClass.href}
+                                        onClick={(e) =>
+                                          handleSubjectSelect(e, activeBooksClass, activeBooksCategory, subOpt, false)
+                                        }
+                                        className="flex items-center justify-between px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-slate-800 hover:text-red-600 hover:bg-red-50/70 transition-all duration-150"
+                                      >
+                                        <span>{subOpt.name}</span>
+                                        <span className="text-red-500/70 text-xs font-extrabold">&rsaquo;</span>
+                                      </a>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                          </div>
                         </div>
                       )}
                     </div>
@@ -450,9 +709,18 @@ export default function Navbar({
                     <div>
                       <button
                         type="button"
-                        onClick={() => setIsMobileBooksOpen((prev) => !prev)}
+                        onClick={() => {
+                          setIsMobileBooksOpen((prev) => {
+                            if (prev) {
+                              setMobileBooksClass(null)
+                              setMobileBooksCategory(null)
+                              setMobileBooksSubject(null)
+                            }
+                            return !prev
+                          })
+                        }}
                         className={`w-full flex items-center justify-between py-2.5 px-3.5 rounded-xl font-bold text-sm transition-all text-left cursor-pointer ${
-                          isMobileBooksOpen || currentPage === 'class-9'
+                          isMobileBooksOpen || isBooksPageActive
                             ? 'bg-red-600 text-white shadow-sm'
                             : 'bg-red-50 text-red-600 border border-red-200/80 hover:bg-red-100/70'
                         }`}
@@ -460,7 +728,7 @@ export default function Navbar({
                         <span className="flex items-center gap-2">
                           <span
                             className={`w-2 h-2 rounded-full ${
-                              isMobileBooksOpen || currentPage === 'class-9' ? 'bg-white' : 'bg-red-600 animate-pulse'
+                              isMobileBooksOpen || isBooksPageActive ? 'bg-white' : 'bg-red-600 animate-pulse'
                             }`}
                           />
                           <span>{item.name}</span>
@@ -472,31 +740,163 @@ export default function Navbar({
                         />
                       </button>
 
-                      {/* Expandable Accordion for Books Solution */}
+                      {/* Expandable Multi-Level Accordion for Books Solution */}
                       {isMobileBooksOpen && (
                         <div className="mt-1.5 ml-2 pl-3 border-l-2 border-red-600 bg-red-50/40 rounded-r-xl py-1">
                           <ul className="space-y-0.5">
-                            {booksSolutionOptions.map((opt) => (
-                              <li key={opt.name}>
-                                <a
-                                  href={opt.href}
-                                  onClick={(e) => {
-                                    setIsMobileMenuOpen(false)
-                                    if (opt.href === '/class-9' && onNavigateClass9) {
-                                      e.preventDefault()
-                                      onNavigateClass9()
-                                    }
-                                  }}
-                                  className={`block py-2 px-3 text-xs font-bold rounded-lg transition-colors ${
-                                    opt.href === '/class-9'
-                                      ? 'text-red-600 bg-red-100/70'
-                                      : 'text-slate-800 hover:text-red-600 hover:bg-white'
-                                  }`}
-                                >
-                                  {opt.name}
-                                </a>
-                              </li>
-                            ))}
+                            {booksSolutionOptions.map((opt) => {
+                              const isClassOpen = mobileBooksClass === opt.slug
+                              return (
+                                <li key={opt.slug}>
+                                  <div
+                                    className={`flex items-center justify-between rounded-lg transition-colors ${
+                                      isClassOpen
+                                        ? 'text-red-600 bg-red-100/80'
+                                        : 'text-slate-800 hover:text-red-600 hover:bg-white'
+                                    }`}
+                                  >
+                                    <a
+                                      href={opt.href}
+                                      onClick={(e) => handleDirectClassSelect(e, opt, true)}
+                                      className="flex-1 py-2 pl-3 pr-2 text-xs font-bold text-left"
+                                    >
+                                      {opt.name}
+                                    </a>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        if (isClassOpen) {
+                                          setMobileBooksClass(null)
+                                          setMobileBooksCategory(null)
+                                          setMobileBooksSubject(null)
+                                        } else {
+                                          setMobileBooksClass(opt.slug)
+                                          setMobileBooksCategory(null)
+                                          setMobileBooksSubject(null)
+                                        }
+                                      }}
+                                      aria-label={`Toggle ${opt.name} categories`}
+                                      className="p-2 cursor-pointer"
+                                    >
+                                      <ChevronDown
+                                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                                          isClassOpen ? 'rotate-180 text-red-600' : 'text-slate-400'
+                                        }`}
+                                      />
+                                    </button>
+                                  </div>
+
+                                  {/* Level 2: Categories */}
+                                  {isClassOpen && (
+                                    <div className="mt-1 ml-2 pl-2.5 border-l-2 border-red-300 space-y-0.5 py-0.5">
+                                      <a
+                                        href={opt.href}
+                                        onClick={(e) => handleDirectClassSelect(e, opt, true)}
+                                        className="block py-1.5 px-2.5 text-[11px] font-extrabold text-red-600 hover:bg-white rounded-md transition-colors"
+                                      >
+                                        View All {opt.name} &rarr;
+                                      </a>
+                                      {booksSolutionCategories.map((cat) => {
+                                        const isCatOpen = mobileBooksCategory === cat.slug
+                                        return (
+                                          <div key={cat.slug}>
+                                            <button
+                                              type="button"
+                                              onClick={() => {
+                                                if (isCatOpen) {
+                                                  setMobileBooksCategory(null)
+                                                  setMobileBooksSubject(null)
+                                                } else {
+                                                  setMobileBooksCategory(cat.slug)
+                                                  setMobileBooksSubject(null)
+                                                }
+                                              }}
+                                              className={`w-full flex items-center justify-between py-1.5 px-2.5 text-[11px] font-bold rounded-md transition-colors cursor-pointer text-left ${
+                                                isCatOpen
+                                                  ? 'text-red-600 bg-white shadow-2xs'
+                                                  : 'text-slate-700 hover:text-red-600 hover:bg-white/80'
+                                              }`}
+                                            >
+                                              <span>{cat.name}</span>
+                                              <ChevronDown
+                                                className={`w-3 h-3 shrink-0 transition-transform duration-200 ${
+                                                  isCatOpen ? 'rotate-180 text-red-600' : 'text-slate-400'
+                                                }`}
+                                              />
+                                            </button>
+
+                                            {/* Level 3: Subjects */}
+                                            {isCatOpen && (
+                                              <ul className="mt-1 ml-2 pl-2.5 border-l border-slate-300 space-y-0.5 py-0.5">
+                                                {booksSolutionSubjects.map((subj) => {
+                                                  const hasSubOptions = Boolean(subj.subOptions?.length)
+                                                  const isSubjOpen = mobileBooksSubject === subj.slug
+                                                  return (
+                                                    <li key={subj.slug}>
+                                                      {hasSubOptions ? (
+                                                        <div>
+                                                          <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                              setMobileBooksSubject(isSubjOpen ? null : subj.slug)
+                                                            }
+                                                            className={`w-full flex items-center justify-between py-1.5 px-2.5 text-[11px] font-semibold rounded-md transition-colors cursor-pointer text-left ${
+                                                              isSubjOpen
+                                                                ? 'text-red-600 bg-white'
+                                                                : 'text-slate-700 hover:text-red-600 hover:bg-white'
+                                                            }`}
+                                                          >
+                                                            <span>{subj.name}</span>
+                                                            <ChevronDown
+                                                              className={`w-3 h-3 shrink-0 transition-transform duration-200 ${
+                                                                isSubjOpen ? 'rotate-180 text-red-600' : 'text-slate-400'
+                                                              }`}
+                                                            />
+                                                          </button>
+
+                                                          {/* Level 4: English R1/R2, Hindi A/B */}
+                                                          {isSubjOpen && (
+                                                            <ul className="mt-0.5 ml-2 pl-2.5 border-l border-red-200 space-y-0.5 py-0.5">
+                                                              {subj.subOptions.map((subOpt) => (
+                                                                <li key={subOpt.slug}>
+                                                                  <a
+                                                                    href={opt.href}
+                                                                    onClick={(e) =>
+                                                                      handleSubjectSelect(e, opt, cat, subOpt, true)
+                                                                    }
+                                                                    className="block py-1.5 px-2.5 text-[11px] font-semibold text-slate-600 hover:text-red-600 hover:bg-white rounded-md transition-colors"
+                                                                  >
+                                                                    {subOpt.name}
+                                                                  </a>
+                                                                </li>
+                                                              ))}
+                                                            </ul>
+                                                          )}
+                                                        </div>
+                                                      ) : (
+                                                        <a
+                                                          href={opt.href}
+                                                          onClick={(e) =>
+                                                            handleSubjectSelect(e, opt, cat, subj, true)
+                                                          }
+                                                          className="block py-1.5 px-2.5 text-[11px] font-semibold text-slate-700 hover:text-red-600 hover:bg-white rounded-md transition-colors"
+                                                        >
+                                                          {subj.name}
+                                                        </a>
+                                                      )}
+                                                    </li>
+                                                  )
+                                                })}
+                                              </ul>
+                                            )}
+                                          </div>
+                                        )
+                                      })}
+                                    </div>
+                                  )}
+                                </li>
+                              )
+                            })}
                           </ul>
                         </div>
                       )}

@@ -46,8 +46,8 @@ const filterSessions = [
 const tabMeta = {
   'Sample Paper': {
     icon: <FileText className="w-4 h-4" />,
-    heading: 'Sample Paper',
-    tagline: 'CBSE Class 9 Official Question Papers with Step-by-Step Marking Scheme',
+    heading: 'Sample Question Paper',
+    tagline: 'Official CBSE Pattern Question Papers with Step-by-Step Marking Scheme',
     bannerGradient: 'from-[#173313] via-[#22481b] to-[#0f240c]',
     accentColor: '#284a1e',
     badgeText: 'CBSE 2026-27 PATTERN',
@@ -55,10 +55,27 @@ const tabMeta = {
       { id: 'maths', name: 'Mathematics', code: 'MATH-041', totalSets: 'Set 1 to Set 10', pdfSize: '3.8 MB', isPopular: true, topics: 'Number Systems, Polynomials, Coordinate Geometry, Linear Equations, Triangles' },
       { id: 'science', name: 'Science', code: 'SCI-086', totalSets: 'Set 1 to Set 10', pdfSize: '4.1 MB', isPopular: true, topics: 'Matter in Our Surroundings, Fundamental Unit of Life, Motion, Force & Laws' },
       { id: 'sst', name: 'Social Science', code: 'SST-087', totalSets: 'Set 1 to Set 8', pdfSize: '3.2 MB', topics: 'French Revolution, India - Size & Location, What is Democracy, Palampur Economy' },
-      { id: 'eng-r1', name: 'English Communicative', code: 'ENG-101', totalSets: 'Set 1 to Set 5', pdfSize: '2.4 MB', topics: 'Reading Skills, Creative Writing Skills with Grammar, Literature Textbook' },
-      { id: 'eng-r2', name: 'English Language & Lit', code: 'ENG-184', totalSets: 'Set 1 to Set 5', pdfSize: '2.6 MB', topics: 'Beehive Prose & Poetry, Moments Supplementary Reader Chapters' },
-      { id: 'hin-r1', name: 'Hindi Course A', code: 'HIN-002', totalSets: 'Set 1 to Set 5', pdfSize: '2.1 MB', topics: 'Kshitij Bhag 1, Kritika Bhag 1, Vyakaran, Anuched & Patra Lekhan' },
-      { id: 'hin-r2', name: 'Hindi Course B', code: 'HIN-085', totalSets: 'Set 1 to Set 5', pdfSize: '2.3 MB', topics: 'Sparsh Bhag 1, Sanchayan Bhag 1, Shabda Aur Pad, Sandhi, Samas' },
+      { id: 'eng-r1', name: 'English R1', code: 'ENG-R1', totalSets: 'Set 1 to Set 5', pdfSize: '2.4 MB', topics: 'Reading Skills, Creative Writing Skills with Grammar, Literature Textbook' },
+      { id: 'eng-r2', name: 'English R2', code: 'ENG-R2', totalSets: 'Set 1 to Set 5', pdfSize: '2.6 MB', topics: 'Beehive Prose & Poetry, Moments Supplementary Reader Chapters' },
+      { id: 'hin-r1', name: 'Hindi A', code: 'HIN-A', totalSets: 'Set 1 to Set 5', pdfSize: '2.1 MB', topics: 'Kshitij Bhag 1, Kritika Bhag 1, Vyakaran, Anuched & Patra Lekhan' },
+      { id: 'hin-r2', name: 'Hindi B', code: 'HIN-B', totalSets: 'Set 1 to Set 5', pdfSize: '2.3 MB', topics: 'Sparsh Bhag 1, Sanchayan Bhag 1, Shabda Aur Pad, Sandhi, Samas' },
+    ]
+  },
+  'Previous Year Question': {
+    icon: <Clock className="w-4 h-4" />,
+    heading: 'Previous Year Question',
+    tagline: 'Past 5-10 Years Solved Board & Annual Exam Papers with Topper Marking Scheme',
+    bannerGradient: 'from-[#0f2942] via-[#163a5f] to-[#0a1b2e]',
+    accentColor: '#163a5f',
+    badgeText: 'PAST 10 YEARS PYQ',
+    subjects: [
+      { id: 'math-pyq', name: 'Mathematics PYQ', code: 'MATH-PYQ', totalSets: 'Last 10 Years Solved', pdfSize: '4.2 MB', isPopular: true, topics: 'Year-wise Annual Exam Questions, Important Theorems & Marking Scheme' },
+      { id: 'sci-pyq', name: 'Science PYQ', code: 'SCI-PYQ', totalSets: 'Last 10 Years Solved', pdfSize: '4.6 MB', isPopular: true, topics: 'Physics Numericals, Chemistry Equations & Biology Diagrams PYQs' },
+      { id: 'sst-pyq', name: 'Social Science PYQ', code: 'SST-PYQ', totalSets: 'Last 10 Years Solved', pdfSize: '3.5 MB', topics: 'Repeated History, Geography Map Work, Civics & Economics Questions' },
+      { id: 'eng-r1-pyq', name: 'English R1 PYQ', code: 'ENG-R1-PYQ', totalSets: 'Last 10 Years Solved', pdfSize: '2.5 MB', topics: 'Unseen Passages, Grammar & Writing Skills Previous Year Papers' },
+      { id: 'eng-r2-pyq', name: 'English R2 PYQ', code: 'ENG-R2-PYQ', totalSets: 'Last 10 Years Solved', pdfSize: '2.7 MB', topics: 'Literature Extracts, Short & Long Answer Previous Year Papers' },
+      { id: 'hin-a-pyq', name: 'Hindi A PYQ', code: 'HIN-A-PYQ', totalSets: 'Last 10 Years Solved', pdfSize: '2.3 MB', topics: 'Kshitij, Kritika & Vyakaran Past Years Solved Papers' },
+      { id: 'hin-b-pyq', name: 'Hindi B PYQ', code: 'HIN-B-PYQ', totalSets: 'Last 10 Years Solved', pdfSize: '2.4 MB', topics: 'Sparsh, Sanchayan & Vyakaran Past Years Solved Papers' },
     ]
   },
   'Lab Manual': {
@@ -85,8 +102,10 @@ const tabMeta = {
       { id: 'math-qb', name: 'Mathematics Question Bank', code: 'MATH-QB', totalSets: 'Chapter 1 to 14 Solved Bank', pdfSize: '4.8 MB', isPopular: true, topics: 'Assertion-Reason, 2/3/5 Marks Subjective, HOTS & Case Study Questions' },
       { id: 'sci-qb', name: 'Science Question Bank', code: 'SCI-QB', totalSets: 'Complete Theory + Numericals', pdfSize: '5.5 MB', isPopular: true, topics: 'Formula Bank, Chemical Equations, Ray Diagrams & NCERT Exemplar' },
       { id: 'sst-qb', name: 'Social Science Question Bank', code: 'SST-QB', totalSets: 'History, Civics, Geo, Eco', pdfSize: '4.2 MB', topics: 'Timeline Events, Map Points, Constitutional Provisions & Case Passages' },
-      { id: 'eng-qb', name: 'English Question Bank', code: 'ENG-QB', totalSets: 'Beehive & Moments Solved', pdfSize: '3.6 MB', topics: 'Extract-based Questions, Character Sketches, Thematic Short & Long Answers' },
-      { id: 'hin-qb', name: 'Hindi Question Bank', code: 'HIN-QB', totalSets: 'Grammar & Literature Bank', pdfSize: '3.4 MB', topics: 'Padvichar, Sandhi, Samas, Kavyakhand & Gadyakhand Prashnottar' },
+      { id: 'eng-r1-qb', name: 'English R1 Question Bank', code: 'ENG-R1-QB', totalSets: 'Complete Solved Bank', pdfSize: '3.6 MB', topics: 'Reading Skills, Grammar, Extract-based Questions & Short/Long Answers' },
+      { id: 'eng-r2-qb', name: 'English R2 Question Bank', code: 'ENG-R2-QB', totalSets: 'Beehive & Moments Solved', pdfSize: '3.6 MB', topics: 'Extract-based Questions, Character Sketches, Thematic Short & Long Answers' },
+      { id: 'hin-a-qb', name: 'Hindi A Question Bank', code: 'HIN-A-QB', totalSets: 'Kshitij & Kritika Bank', pdfSize: '3.4 MB', topics: 'Padvichar, Sandhi, Samas, Kavyakhand & Gadyakhand Prashnottar' },
+      { id: 'hin-b-qb', name: 'Hindi B Question Bank', code: 'HIN-B-QB', totalSets: 'Sparsh & Sanchayan Bank', pdfSize: '3.4 MB', topics: 'Shabda Aur Pad, Vyakaran, Sparsh & Sanchayan Prashnottar' },
     ]
   },
   'NCERT Solutions': {
@@ -358,12 +377,17 @@ function WhatsAppIcon({ className = 'w-4 h-4' }) {
   )
 }
 
-export default function Class9({ onNavigateHome }) {
+export default function Class9({ onNavigateHome, classLabel = 'Class 9', initialSelection }) {
   // State
   const [selectedBoard, setSelectedBoard] = useState('CBSE')
   const [selectedSession, setSelectedSession] = useState('2026-2027')
-  const [activeTab, setActiveTab] = useState('Sample Paper')
-  const [searchQuery, setSearchQuery] = useState('')
+  const [activeTab, setActiveTab] = useState(() => {
+    if (initialSelection?.category === 'Question Bank') return 'Question Bank'
+    if (initialSelection?.category === 'Previous Year Question') return 'Previous Year Question'
+    if (initialSelection?.category === 'Sample Question Paper') return 'Sample Paper'
+    return 'Sample Paper'
+  })
+  const [searchQuery, setSearchQuery] = useState(() => initialSelection?.subject || '')
 
   // Modal & Toast
   const [selectedSubjectModal, setSelectedSubjectModal] = useState(null)
@@ -387,7 +411,7 @@ export default function Class9({ onNavigateHome }) {
 
   // Download Simulation
   const handleDownloadBlueprint = () => {
-    setDownloadToast(`EducaZone ${selectedBoard} Class 9 (${activeTab}) Syllabus Blueprint Downloaded!`)
+    setDownloadToast(`EducaZone ${selectedBoard} ${classLabel} (${activeTab}) Syllabus Blueprint Downloaded!`)
     setTimeout(() => setDownloadToast(null), 3500)
   }
 
@@ -432,7 +456,7 @@ export default function Class9({ onNavigateHome }) {
             <ChevronRight className="w-3.5 h-3.5 text-white/40" />
             <span className="text-white/80 font-medium">Books Solution</span>
             <ChevronRight className="w-3.5 h-3.5 text-white/40" />
-            <span className="text-white font-bold bg-white/15 px-2 py-0.5 rounded">Class 9</span>
+            <span className="text-white font-bold bg-white/15 px-2 py-0.5 rounded">{classLabel}</span>
           </nav>
 
           {/* Hero Row: Left Title & Live Search | Right 3D Book Graphic */}
@@ -452,7 +476,7 @@ export default function Class9({ onNavigateHome }) {
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white">
-                Class 9 {currentTabConfig.heading}
+                {classLabel} {currentTabConfig.heading}
               </h1>
 
               <p className="text-xs sm:text-sm text-white/85 leading-relaxed font-normal">
@@ -529,7 +553,7 @@ export default function Class9({ onNavigateHome }) {
                   {/* Book Middle Crest */}
                   <div className="pl-3 my-auto">
                     <div className="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-center shadow-inner">
-                      <span className="text-[11px] font-black text-slate-900 block leading-tight">CLASS 9</span>
+                      <span className="text-[11px] font-black text-slate-900 block leading-tight">{classLabel.toUpperCase()}</span>
                       <span className="text-[7.5px] font-bold text-red-600 uppercase block mt-0.5">2026-27 EDITION</span>
                     </div>
                   </div>
@@ -738,7 +762,7 @@ export default function Class9({ onNavigateHome }) {
               <div className="space-y-2 text-xs">
                 <div className="flex items-center justify-between py-1">
                   <span className="text-slate-500">Target Class:</span>
-                  <span className="font-black text-slate-900">Class 9 (IX)</span>
+                  <span className="font-black text-slate-900">{classLabel}</span>
                 </div>
                 <div className="flex items-center justify-between py-1">
                   <span className="text-slate-500">Curriculum Board:</span>
@@ -772,14 +796,14 @@ export default function Class9({ onNavigateHome }) {
               <div className="flex items-center gap-2">
                 <WhatsAppIcon className="w-5 h-5" />
                 <h4 className="text-xs font-black uppercase tracking-wider">
-                  Doubt in Class 9 Chapters?
+                  Doubt in {classLabel} Chapters?
                 </h4>
               </div>
               <p className="text-[11px] text-emerald-100 leading-relaxed">
                 Our academic subject faculty is available on WhatsApp to assist with doubts, question queries, and formula sheets.
               </p>
               <a
-                href="https://wa.me/919084715552?text=Hello%20EducaZone%20Team%2C%20I%20have%20purchased%20the%20Class%209%20Book%20and%20scanned%20the%20QR%20code.%20I%20need%20help%20with%20chapter%20solutions."
+                href={`https://wa.me/919084715552?text=${encodeURIComponent(`Hello EducaZone Team, I have purchased the ${classLabel} Book and scanned the QR code. I need help with chapter solutions.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-white text-emerald-800 text-xs font-extrabold hover:bg-emerald-50 transition-all shadow-2xs"
@@ -930,7 +954,7 @@ export default function Class9({ onNavigateHome }) {
                   <span className="text-[11px] text-emerald-700 block">Message our team to receive direct PDF answers on WhatsApp.</span>
                 </div>
                 <a
-                  href={`https://wa.me/919084715552?text=Hello%20EducaZone%20Team%2C%20I%20scanned%20the%20Class%209%20QR%20code%20and%20need%20urgent%20solutions%20for%20${encodeURIComponent(selectedSubjectModal.name)}%20(${encodeURIComponent(activeTab)}).`}
+                  href={`https://wa.me/919084715552?text=${encodeURIComponent(`Hello EducaZone Team, I scanned the ${classLabel} QR code and need urgent solutions for ${selectedSubjectModal.name} (${activeTab}).`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shadow-2xs inline-flex items-center gap-1"
@@ -956,7 +980,7 @@ export default function Class9({ onNavigateHome }) {
                   Close
                 </button>
                 <a
-                  href={`https://wa.me/919084715552?text=Hello%20EducaZone%20Team%2C%20I%20scanned%20the%20Class%209%20QR%20code%20and%20need%20urgent%20solutions%20for%20${encodeURIComponent(selectedSubjectModal.name)}%20(${encodeURIComponent(activeTab)}).`}
+                  href={`https://wa.me/919084715552?text=${encodeURIComponent(`Hello EducaZone Team, I scanned the ${classLabel} QR code and need urgent solutions for ${selectedSubjectModal.name} (${activeTab}).`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba59] active:scale-95 text-white text-xs font-bold shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
